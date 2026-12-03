@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="darkreader-lock"><link rel="icon" href="data:,"><title>Private page</title>
+<style>body{margin:0;background:#0b0c0b;color:#f1efe6;font:16px/1.5 "Helvetica Neue",Arial,sans-serif}#boot{padding:20vh 24px;text-align:center}</style></head><body><div id="boot">Loading</div><script>
+(async()=>{const B=document.getElementById('boot');try{const K=location.hash.slice(1).split('/')[0];if(!K){B.textContent='This page needs its full private link.';return}
+const raw=Uint8Array.from(atob(K.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),cache={};
+const get=n=>cache[n]||(cache[n]=(async()=>{const r=await fetch(n+'.bin');if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer()),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(n)},key,b.slice(12));return JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text())})().catch(e=>{delete cache[n];throw e}));
+const a=await get('app');window.__M=a.meta;window.__K=K;window.__get=get;document.title=a.title;const s=document.createElement('style');s.textContent=a.css;document.head.append(s);B.outerHTML=a.html;const j=document.createElement('script');j.textContent=a.js;document.body.append(j)}catch(e){B.textContent='Could not open this page. Check that you copied the whole link.'}})()
+</script></body></html>
